@@ -1,0 +1,2310 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Illi Soluções Criativas - Camisas Personalizadas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #5a2d82;
+            --secondary: #ff8c00;
+            --accent: #ff4081;
+            --light: #f8f8f8;
+            --dark: #333;
+            --white: #ffffff;
+            --gray: #f0f0f0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(rgba(90, 45, 130, 0.85), rgba(90, 45, 130, 0.9)), 
+                        url('https://images.unsplash.com/photo-1523381210434-271e8be1f52b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            text-align: center;
+            padding: 120px 20px 100px;
+            position: relative;
+        }
+        
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            padding: 15px 0;
+            transition: all 0.3s;
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        
+        .logo {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+            position: relative;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 0.95em;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary);
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .mobile-menu {
+            display: none;
+            font-size: 1.5em;
+            cursor: pointer;
+            color: var(--primary);
+        }
+        
+        header h1 {
+            font-size: 3.2em;
+            margin: 0 0 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            animation: fadeInDown 1s ease;
+        }
+        
+        header p {
+            font-size: 1.3em;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+        
+        .cta-button {
+            background-color: var(--secondary);
+            color: var(--white);
+            padding: 16px 35px;
+            border: none;
+            font-size: 1.2em;
+            text-decoration: none;
+            border-radius: 50px;
+            display: inline-block;
+            transition: all 0.3s;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(255, 140, 0, 0.3);
+            animation: fadeInUp 1s ease 0.4s both;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-button:hover {
+            background-color: #e07b00;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 140, 0, 0.4);
+        }
+        
+        .cta-button:active {
+            transform: translateY(-1px);
+        }
+        
+        .cta-button::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .cta-button:hover::after {
+            left: 100%;
+        }
+        
+        /* Sections */
+        .section {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section h2 {
+            font-size: 2.8em;
+            margin-bottom: 20px;
+            text-align: center;
+            color: var(--primary);
+            position: relative;
+        }
+        
+        .section h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary);
+            margin: 20px auto 30px;
+            border-radius: 2px;
+        }
+        
+        .section p {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            font-size: 1.15em;
+            color: #555;
+        }
+        
+        /* Services */
+        .services {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+        
+        .service {
+            background-color: var(--white);
+            margin: 15px;
+            padding: 35px 25px;
+            width: calc(33.333% - 30px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+        }
+        
+        .service:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .service i {
+            font-size: 2.8em;
+            color: var(--primary);
+            margin-bottom: 25px;
+            display: inline-block;
+            transition: transform 0.3s;
+        }
+        
+        .service:hover i {
+            transform: scale(1.1);
+        }
+        
+        .service h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+        
+        .service p {
+            text-align: center;
+            font-size: 1em;
+        }
+        
+        /* Products */
+        .products {
+            background-color: var(--gray);
+            position: relative;
+        }
+        
+        .gallery {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+        
+        .product {
+            background-color: var(--white);
+            margin: 15px;
+            padding: 0;
+            width: calc(33.333% - 30px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.4s;
+            overflow: hidden;
+        }
+        
+        .product:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .product-image {
+            height: 250px;
+            background-color: #ddd;
+            border-radius: 12px 12px 0 0;
+            margin-bottom: 0;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.5s;
+        }
+        
+        .product:hover .product-image {
+            transform: scale(1.05);
+        }
+        
+        .product-content {
+            padding: 25px;
+        }
+        
+        .product h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+        
+        .product p {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 0.95em;
+        }
+        
+        .product-price {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+        
+        .product-button {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            font-size: 0.9em;
+        }
+        
+        .product-button:hover {
+            background-color: var(--secondary);
+            transform: translateY(-2px);
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+        
+        .testimonial {
+            background-color: var(--white);
+            margin: 15px;
+            padding: 30px;
+            width: calc(33.333% - 30px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            border-radius: 12px;
+            position: relative;
+            transition: all 0.3s;
+        }
+        
+        .testimonial:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+        }
+        
+        .testimonial::before {
+            content: '"';
+            font-size: 5em;
+            color: var(--secondary);
+            position: absolute;
+            top: -10px;
+            left: 15px;
+            opacity: 0.2;
+            line-height: 1;
+        }
+        
+        .testimonial p {
+            text-align: left;
+            font-style: italic;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #ddd;
+            margin-right: 15px;
+            overflow: hidden;
+        }
+        
+        .author-info h4 {
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .author-info span {
+            color: #777;
+            font-size: 0.9em;
+        }
+        
+        /* Process */
+        .process-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 50px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .process-steps::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 10%;
+            right: 10%;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            z-index: 0;
+        }
+        
+        .step {
+            flex: 1;
+            padding: 0 15px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8em;
+            font-weight: 700;
+            margin: 0 auto 25px;
+            box-shadow: 0 5px 15px rgba(90, 45, 130, 0.3);
+            transition: transform 0.3s;
+        }
+        
+        .step:hover .step-number {
+            transform: scale(1.1);
+        }
+        
+        .step h3 {
+            margin-bottom: 15px;
+            color: var(--primary);
+            font-size: 1.3em;
+        }
+        
+        .step p {
+            text-align: center;
+            font-size: 0.95em;
+        }
+        
+        /* Designer Section */
+        .designer-section {
+            padding: 80px 0;
+            background-color: var(--white);
+        }
+        
+        .designer-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .designer-title h2 {
+            font-size: 2.5em;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .designer-title p {
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .designer-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+        
+        .preview-area {
+            flex: 1;
+            min-width: 300px;
+            background-color: var(--gray);
+            border-radius: 15px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        .tshirt-preview {
+            width: 100%;
+            max-width: 400px;
+            height: 450px;
+            background-color: white;
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .tshirt-base {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+        
+        .design-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .custom-text {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            color: #333;
+            text-align: center;
+            max-width: 80%;
+            word-break: break-word;
+        }
+        
+        .custom-image {
+            max-width: 80%;
+            max-height: 80%;
+            object-fit: contain;
+        }
+        
+        .preview-actions {
+            display: flex;
+            gap: 15px;
+            width: 100%;
+        }
+        
+        .preview-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .preview-btn.primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .preview-btn.secondary {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .preview-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .customization-area {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .customization-tabs {
+            display: flex;
+            margin-bottom: 25px;
+            border-bottom: 2px solid var(--gray);
+        }
+        
+        .tab {
+            padding: 12px 20px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #666;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .tab.active {
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .option-group {
+            margin-bottom: 25px;
+        }
+        
+        .option-group h3 {
+            margin-bottom: 15px;
+            color: var(--primary);
+            font-size: 1.2em;
+        }
+        
+        .color-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .color-option {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .color-option.selected {
+            border-color: var(--primary);
+            transform: scale(1.1);
+        }
+        
+        .model-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .model-option {
+            width: 80px;
+            height: 100px;
+            border-radius: 8px;
+            cursor: pointer;
+            overflow: hidden;
+            border: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .model-option.selected {
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+        
+        .model-preview {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .text-input-group {
+            margin-bottom: 20px;
+        }
+        
+        .text-input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .text-input-group input, 
+        .text-input-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .font-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .font-option {
+            padding: 8px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .font-option.selected {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .upload-area {
+            border: 2px dashed #ddd;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 20px;
+        }
+        
+        .upload-area:hover {
+            border-color: var(--primary);
+        }
+        
+        .upload-area i {
+            font-size: 2.5em;
+            color: #ccc;
+            margin-bottom: 15px;
+        }
+        
+        .upload-text {
+            color: #666;
+        }
+        
+        .upload-btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .upload-btn:hover {
+            background-color: #4a2570;
+        }
+        
+        .size-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .size-option {
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            min-width: 60px;
+        }
+        
+        .size-option.selected {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .quantity-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid #ddd;
+            background-color: white;
+            font-size: 1.2em;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        
+        .quantity-btn:hover {
+            background-color: var(--gray);
+        }
+        
+        .quantity-display {
+            font-size: 1.2em;
+            font-weight: 600;
+            min-width: 40px;
+            text-align: center;
+        }
+        
+        .summary {
+            background-color: var(--gray);
+            border-radius: 10px;
+            padding: 25px;
+            margin-top: 30px;
+        }
+        
+        .summary h3 {
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 2px solid #ddd;
+            font-weight: 700;
+            font-size: 1.1em;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .action-btn {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            text-decoration: none;
+        }
+        
+        .action-btn.primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .action-btn.secondary {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .action-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Contact */
+        .contact {
+            background-color: var(--primary);
+            color: var(--white);
+            text-align: center;
+            position: relative;
+        }
+        
+        .contact::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1556761175-b413da4baf72?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.1;
+        }
+        
+        .contact h2 {
+            color: var(--white);
+            position: relative;
+        }
+        
+        .contact h2::after {
+            background-color: var(--secondary);
+        }
+        
+        .contact-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-top: 50px;
+            position: relative;
+        }
+        
+        .contact-info {
+            width: 45%;
+            text-align: left;
+            padding: 30px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            backdrop-filter: blur(5px);
+        }
+        
+        .contact-form {
+            width: 50%;
+            padding: 30px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            backdrop-filter: blur(5px);
+        }
+        
+        .contact-item {
+            margin-bottom: 25px;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .contact-item i {
+            margin-right: 15px;
+            color: var(--secondary);
+            font-size: 1.2em;
+            margin-top: 5px;
+        }
+        
+        .contact-item div h3 {
+            margin-bottom: 5px;
+            font-size: 1.2em;
+        }
+        
+        .contact-item div p {
+            text-align: left;
+            margin-bottom: 0;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1em;
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .submit-button {
+            background-color: var(--secondary);
+            color: var(--white);
+            border: none;
+            padding: 14px 30px;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+        }
+        
+        .submit-button:hover {
+            background-color: #e07b00;
+            transform: translateY(-3px);
+        }
+        
+        /* FAQ */
+        .faq-section {
+            background-color: var(--gray);
+        }
+        
+        .faq-container {
+            max-width: 800px;
+            margin: 40px auto 0;
+        }
+        
+        .faq-item {
+            background-color: var(--white);
+            margin-bottom: 15px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .faq-question {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        
+        .faq-question:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .faq-question i {
+            transition: transform 0.3s;
+        }
+        
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+        
+        .faq-item.active .faq-answer {
+            padding: 0 20px 20px;
+            max-height: 500px;
+        }
+        
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+        
+        /* WhatsApp Float */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 60px;
+            height: 60px;
+            background-color: #25D366;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            font-size: 1.8em;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            animation: pulse 2s infinite;
+        }
+        
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: var(--white);
+            text-align: center;
+            padding: 60px 20px 30px;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            text-align: left;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column {
+            width: 30%;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            color: var(--secondary);
+            margin-bottom: 20px;
+            font-size: 1.3em;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--secondary);
+        }
+        
+        .social-icons {
+            margin: 20px 0;
+        }
+        
+        .social-icons a {
+            display: inline-block;
+            margin: 0 12px;
+            color: var(--white);
+            font-size: 1.5em;
+            transition: all 0.3s;
+        }
+        
+        .social-icons a:hover {
+            color: var(--secondary);
+            transform: translateY(-3px);
+        }
+        
+        .footer-links {
+            margin: 20px 0;
+        }
+        
+        .footer-links a {
+            color: var(--white);
+            margin: 0 15px;
+            text-decoration: none;
+            font-size: 0.9em;
+        }
+        
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+        
+        .copyright {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            font-size: 0.9em;
+            color: #aaa;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+        
+        .modal h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .modal p {
+            margin-bottom: 20px;
+            color: #555;
+        }
+        
+        .modal-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+        
+        .modal-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .modal-btn.primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .modal-btn.secondary {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .modal-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(37, 211, 102, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .service, .product, .testimonial {
+                width: calc(50% - 30px);
+            }
+            
+            .process-steps::before {
+                display: none;
+            }
+            
+            .process-steps {
+                flex-direction: column;
+            }
+            
+            .step {
+                margin-bottom: 40px;
+            }
+            
+            .contact-info, .contact-form {
+                width: 100%;
+                margin-bottom: 30px;
+            }
+            
+            .footer-column {
+                width: 48%;
+            }
+            
+            .designer-container {
+                flex-direction: column;
+            }
+            
+            .tshirt-preview {
+                height: 350px;
+            }
+            
+            .customization-tabs {
+                flex-wrap: wrap;
+            }
+            
+            .tab {
+                flex: 1;
+                text-align: center;
+                min-width: 120px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 10px 0;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            header h1 {
+                font-size: 2.5em;
+            }
+            
+            .section h2 {
+                font-size: 2.2em;
+            }
+            
+            .service, .product, .testimonial {
+                width: 100%;
+                margin: 10px 0;
+            }
+            
+            .footer-column {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-palette"></i>
+                Illi Soluções Criativas
+            </div>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Início</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#servicos">Serviços</a></li>
+                <li><a href="#produtos">Produtos</a></li>
+                <li><a href="#designer">Designer</a></li>
+                <li><a href="#processo">Processo</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header id="home">
+        <h1>Illi Soluções Criativas</h1>
+        <p>Transforme Suas Ideias em Estilo com Nossas Camisas Personalizadas de Alta Qualidade</p>
+        <a href="#designer" class="cta-button" id="cta-designer">Crie Sua Camisa Agora</a>
+    </header>
+
+    <!-- Sobre -->
+    <section class="section" id="sobre">
+        <h2>Quem Somos</h2>
+        <p>Na Illi Soluções Criativas, nossa missão é desafiar o comum. Oferecemos camisas personalizadas de alta qualidade, com design inovador e soluções criativas para empresas e indivíduos. Combinamos criatividade, qualidade e preço justo para entregar produtos que realmente fazem a diferença.</p>
+        <div class="services">
+            <div class="service">
+                <i class="fas fa-award"></i>
+                <h3>Qualidade Garantida</h3>
+                <p>Utilizamos apenas materiais de primeira linha e técnicas avançadas para garantir a durabilidade e qualidade de cada peça.</p>
+            </div>
+            <div class="service">
+                <i class="fas fa-lightbulb"></i>
+                <h3>Criatividade em Primeiro Lugar</h3>
+                <p>Nossa equipe de designers está sempre pronta para transformar suas ideias em designs incríveis e exclusivos.</p>
+            </div>
+            <div class="service">
+                <i class="fas fa-heart"></i>
+                <h3>Satisfação do Cliente</h3>
+                <p>Nosso maior objetivo é superar suas expectativas, oferecendo um atendimento personalizado e produtos de excelência.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Serviços -->
+    <section class="section" id="servicos">
+        <h2>Nossos Serviços</h2>
+        <p>Oferecemos uma variedade de serviços para atender todas as suas necessidades de personalização.</p>
+        <div class="services">
+            <div class="service">
+                <i class="fas fa-paint-brush"></i>
+                <h3>Design Personalizado</h3>
+                <p>Criamos designs exclusivos que refletem a identidade da sua marca ou evento, com atenção aos detalhes e criatividade.</p>
+            </div>
+            <div class="service">
+                <i class="fas fa-tshirt"></i>
+                <h3>Estampas de Alta Qualidade</h3>
+                <p>Utilizamos técnicas avançadas de estamparia para garantir durabilidade e vivacidade nas cores, mesmo após várias lavagens.</p>
+            </div>
+            <div class="service">
+                <i class="fas fa-shipping-fast"></i>
+                <h3>Entrega Rápida</h3>
+                <p>Garantimos prazos de entrega curtos sem abrir mão da qualidade do produto final, para que você receba suas camisas no tempo combinado.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Produtos -->
+    <section class="section products" id="produtos">
+        <h2>Nossos Produtos</h2>
+        <p>Confira alguns exemplos de nossos trabalhos e inspire-se para criar sua própria camisa personalizada.</p>
+        <div class="gallery">
+            <div class="product">
+                <div class="product-image" style="background-image: url('corporativo.png')"></div>
+                <div class="product-content">
+                    <h3>Camisetas Corporativas</h3>
+                    <p>Perfeitas para eventos corporativos e pessoais, com tecido de alta qualidade e conforto.</p>
+                    <div class="product-price">A partir de R$ 29,90</div>
+                    <button class="product-button solicitar-orcamento" data-produto="Camisetas Corporativas">Solicitar Orçamento</button>
+                </div>
+            </div>
+            <div class="product">
+                <div class="product-image" style="background-image: url('basica cruzeiro.png')"></div>
+                <div class="product-content">
+                    <h3>Camisetas Esportivas</h3>
+                    <p>Ideais para times e grupos esportivos, com tecidos que proporcionam conforto durante a atividade física.</p>
+                    <div class="product-price">A partir de R$ 99,90</div>
+                    <button class="product-button solicitar-orcamento" data-produto="Camisetas Esportivas">Solicitar Orçamento</button>
+                </div>
+            </div>
+            <div class="product">
+                <div class="product-image" style="background-image: url('https://images.unsplash.com/photo-1574180045827-681f8a1a9622?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60')"></div>
+                <div class="product-content">
+                    <h3>Camisetas Promocionais</h3>
+                    <p>Excelente ferramenta de marketing, com designs criativos que chamam atenção e promovem sua marca.</p>
+                    <div class="product-price">A partir de R$ 34,90</div>
+                    <button class="product-button solicitar-orcamento" data-produto="Camisetas Promocionais">Solicitar Orçamento</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Designer Section -->
+    <section class="section designer-section" id="designer">
+        <div class="container">
+            <div class="designer-title">
+                <h2>Personalize Sua Camisa</h2>
+                <p>Escolha o modelo, cor, adicione texto ou imagem e visualize em tempo real</p>
+            </div>
+            
+            <div class="designer-container">
+                <!-- Preview Area -->
+                <div class="preview-area">
+                    <div class="tshirt-preview">
+                        <div class="tshirt-base" id="tshirt-base" style="background-color: #ffffff;"></div>
+                        <div class="design-canvas" id="design-canvas">
+                            <!-- Text or image will be added here dynamically -->
+                        </div>
+                    </div>
+                    
+                    <div class="preview-actions">
+                        <button class="preview-btn primary" id="rotate-view">
+                            <i class="fas fa-sync-alt"></i> Girar Visualização
+                        </button>
+                        <button class="preview-btn secondary" id="reset-design">
+                            <i class="fas fa-redo"></i> Redefinir
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Customization Area -->
+                <div class="customization-area">
+                    <div class="customization-tabs">
+                        <div class="tab" data-tab="model">Modelo</div>
+                        <div class="tab" data-tab="color">Cor</div>
+                        <div class="tab active" data-tab="design">Design</div>
+                        <div class="tab" data-tab="details">Detalhes</div>
+                    </div>
+                    
+                    <!-- Model Tab -->
+                    <div class="tab-content" id="model-tab">
+                        <div class="option-group">
+                            <h3>Selecione o Modelo</h3>
+                            <div class="model-options">
+                                <div class="model-option selected" data-model="classic">
+                                    <div class="model-preview" style="background-color: #f0f0f0; display: flex; align-items: center; justify-content: center;">
+                                        <i class="fas fa-tshirt" style="font-size: 2em; color: #aaa;"></i>
+                                    </div>
+                                </div>
+                                <div class="model-option" data-model="vneck">
+                                    <div class="model-preview" style="background-color: #f0f0f0; display: flex; align-items: center; justify-content: center;">
+                                        <i class="fas fa-tshirt" style="font-size: 2em; color: #aaa;"></i>
+                                    </div>
+                                </div>
+                                <div class="model-option" data-model="longsleeve">
+                                    <div class="model-preview" style="background-color: #f0f0f0; display: flex; align-items: center; justify-content: center;">
+                                        <i class="fas fa-tshirt" style="font-size: 2em; color: #aaa;"></i>
+                                    </div>
+                                </div>
+                                <div class="model-option" data-model="polo">
+                                    <div class="model-preview" style="background-color: #f0f0f0; display: flex; align-items: center; justify-content: center;">
+                                        <i class="fas fa-tshirt" style="font-size: 2em; color: #aaa;"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Color Tab -->
+                    <div class="tab-content" id="color-tab">
+                        <div class="option-group">
+                            <h3>Cor da Camisa</h3>
+                            <div class="color-options">
+                                <div class="color-option selected" style="background-color: #ffffff;" data-color="#ffffff"></div>
+                                <div class="color-option" style="background-color: #000000;" data-color="#000000"></div>
+                                <div class="color-option" style="background-color: #2c3e50;" data-color="#2c3e50"></div>
+                                <div class="color-option" style="background-color: #3498db;" data-color="#3498db"></div>
+                                <div class="color-option" style="background-color: #e74c3c;" data-color="#e74c3c"></div>
+                                <div class="color-option" style="background-color: #2ecc71;" data-color="#2ecc71"></div>
+                                <div class="color-option" style="background-color: #f1c40f;" data-color="#f1c40f"></div>
+                                <div class="color-option" style="background-color: #9b59b6;" data-color="#9b59b6"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Design Tab -->
+                    <div class="tab-content active" id="design-tab">
+                        <div class="option-group">
+                            <h3>Adicionar Texto</h3>
+                            <div class="text-input-group">
+                                <label for="custom-text">Seu Texto Personalizado</label>
+                                <input type="text" id="custom-text" placeholder="Digite seu texto aqui">
+                            </div>
+                            
+                            <div class="text-input-group">
+                                <label for="text-color">Cor do Texto</label>
+                                <input type="color" id="text-color" value="#333333">
+                            </div>
+                            
+                            <div class="text-input-group">
+                                <label>Fonte</label>
+                                <div class="font-options">
+                                    <div class="font-option selected" data-font="Poppins">Padrão</div>
+                                    <div class="font-option" data-font="Arial">Arial</div>
+                                    <div class="font-option" data-font="Impact">Impact</div>
+                                    <div class="font-option" data-font="Georgia">Georgia</div>
+                                </div>
+                            </div>
+                            
+                            <button class="preview-btn primary" id="add-text" style="width: 100%; margin-top: 15px;">
+                                Adicionar Texto
+                            </button>
+                        </div>
+                        
+                        <div class="option-group">
+                            <h3>Adicionar Imagem</h3>
+                            <div class="upload-area" id="upload-trigger">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p class="upload-text">Arraste uma imagem aqui ou clique para selecionar</p>
+                                <div class="upload-btn">Selecionar Imagem</div>
+                                <input type="file" id="image-upload" accept="image/*" style="display: none;">
+                            </div>
+                            <p style="font-size: 0.9em; color: #666; text-align: center;">
+                                Formatos suportados: JPG, PNG, SVG (Máx. 5MB)
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Details Tab -->
+                    <div class="tab-content" id="details-tab">
+                        <div class="option-group">
+                            <h3>Tamanho</h3>
+                            <div class="size-options">
+                                <div class="size-option" data-size="P">P</div>
+                                <div class="size-option selected" data-size="M">M</div>
+                                <div class="size-option" data-size="G">G</div>
+                                <div class="size-option" data-size="GG">GG</div>
+                                <div class="size-option" data-size="XG">XG</div>
+                            </div>
+                        </div>
+                        
+                        <div class="option-group">
+                            <h3>Quantidade</h3>
+                            <div class="quantity-selector">
+                                <button class="quantity-btn" id="decrease-qty">-</button>
+                                <div class="quantity-display" id="quantity">1</div>
+                                <button class="quantity-btn" id="increase-qty">+</button>
+                            </div>
+                        </div>
+                        
+                        <div class="summary">
+                            <h3>Resumo do Pedido</h3>
+                            <div class="summary-item">
+                                <span>Camiseta Personalizada</span>
+                                <span>R$ 29,90</span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Personalização</span>
+                                <span>R$ 10,00</span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Quantidade</span>
+                                <span id="summary-quantity">1</span>
+                            </div>
+                            <div class="summary-total">
+                                <span>Total</span>
+                                <span id="total-price">R$ 39,90</span>
+                            </div>
+                        </div>
+                        
+                        <div class="action-buttons">
+                            <button class="action-btn primary" id="order-now">
+                                <i class="fab fa-whatsapp"></i> Fazer Pedido
+                            </button>
+                            <button class="action-btn secondary" id="save-design">
+                                <i class="fas fa-save"></i> Salvar Design
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Processo -->
+    <section class="section" id="processo">
+        <h2>Como Funciona</h2>
+        <p>Nosso processo é simples e eficiente para garantir sua satisfação do início ao fim.</p>
+        <div class="process-steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Consultoria</h3>
+                <p>Conversamos para entender suas necessidades, ideias e objetivos para o projeto.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Design</h3>
+                <p>Criamos um design exclusivo baseado no seu briefing e aprovamos com você.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Produção</h3>
+                <p>Fabricamos suas camisas com qualidade e atenção aos detalhes.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <h3>Entrega</h3>
+                <p>Entregamos o produto final dentro do prazo combinado, pronto para uso.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Depoimentos -->
+    <section class="section">
+        <h2>O Que Nossos Clientes Dizem</h2>
+        <p>Confira alguns depoimentos de quem já experimentou nossos serviços.</p>
+        <div class="testimonials">
+            <div class="testimonial">
+                <p>"Fiquei impressionado com a qualidade das camisetas e o cuidado com o design. A Illi superou minhas expectativas e entregou exatamente o que eu precisava para meu evento corporativo."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar"></div>
+                    <div class="author-info">
+                        <h4>João Silva</h4>
+                        <span>Empresário</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial">
+                <p>"A Illi Soluções Criativas foi fundamental para o sucesso do nosso evento. As camisetas ficaram incríveis e todos os participantes adoraram. Profissionais e criativos!"</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar"></div>
+                    <div class="author-info">
+                        <h4>Maria Santos</h4>
+                        <span>Organizadora de Eventos</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial">
+                <p>"Prazos cumpridos, qualidade excelente e preço justo. Recomendo a Illi para todos que precisam de camisas personalizadas. Já fizemos várias encomendas e sempre ficamos satisfeitos."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar"></div>
+                    <div class="author-info">
+                        <h4>Carlos Oliveira</h4>
+                        <span>Gerente de Marketing</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section faq-section">
+        <h2>Perguntas Frequentes</h2>
+        <p>Tire suas dúvidas sobre nossos produtos e serviços.</p>
+        <div class="faq-container">
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Qual é o prazo de entrega?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>O prazo de entrega varia de acordo com a quantidade e complexidade do pedido, mas geralmente entregamos em 7 a 15 dias úteis. Para pedidos urgentes, entre em contato para verificar a viabilidade.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Qual é a quantidade mínima para pedidos?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Não temos uma quantidade mínima fixa. Trabalhamos com pedidos a partir de uma unidade, mas para quantidades maiores oferecemos preços especiais.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Como funciona o processo de aprovação do design?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Após nossa conversa inicial, criamos uma proposta de design e enviamos para sua aprovação. Você pode solicitar ajustes até que o design esteja perfeito para você. Só iniciamos a produção após sua aprovação final.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Quais formas de pagamento são aceitas?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Aceitamos cartão de crédito (em até 12x), transferência bancária, PIX e boleto. Para empresas, também trabalhamos com nota fiscal e condições especiais.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato -->
+    <section class="section contact" id="contato">
+        <h2>Entre em Contato</h2>
+        <p>Pronto para transformar suas ideias em realidade? Entre em contato conosco!</p>
+        <div class="contact-container">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <h3>Telefone</h3>
+                        <p>+5531992408068</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-whatsapp"></i>
+                    <div>
+                        <h3>WhatsApp</h3>
+                        <p>Clique em qualquer botão para conversar</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <h3>E-mail</h3>
+                        <p>contato@illisolucoes.com</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <h3>Horário de Atendimento</h3>
+                        <p>Segunda a Sexta: 9h às 18h<br>Sábado: 9h às 13h</p>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-form">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Nome</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">E-mail</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Telefone</label>
+                        <input type="tel" id="phone" name="phone">
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Assunto</label>
+                        <select id="subject" name="subject">
+                            <option value="orcamento">Solicitar Orçamento</option>
+                            <option value="duvida">Tirar Dúvidas</option>
+                            <option value="reclamacao">Reclamação</option>
+                            <option value="outro">Outro</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Mensagem</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-button">Enviar Mensagem</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- WhatsApp Float -->
+    <div class="whatsapp-float" id="whatsapp-float">
+        <i class="fab fa-whatsapp"></i>
+    </div>
+
+    <!-- Modal de Confirmação -->
+    <div class="modal" id="confirmation-modal">
+        <div class="modal-content">
+            <h3>Enviar para WhatsApp</h3>
+            <p>Deseja enviar suas informações para o WhatsApp da Illi Soluções Criativas?</p>
+            <div class="modal-buttons">
+                <button class="modal-btn primary" id="confirm-send">Sim, Enviar</button>
+                <button class="modal-btn secondary" id="cancel-send">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Illi Soluções Criativas</h3>
+                <p>Transformamos suas ideias em camisas personalizadas de alta qualidade, com design inovador e soluções criativas.</p>
+                <div class="social-icons">
+                    <a href="https://www.instagram.com/illisolucoes" target="_blank" id="instagram-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" id="whatsapp-footer"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Links Rápidos</h3>
+                <ul>
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#sobre">Sobre Nós</a></li>
+                    <li><a href="#servicos">Serviços</a></li>
+                    <li><a href="#produtos">Produtos</a></li>
+                    <li><a href="#designer">Designer</a></li>
+                    <li><a href="#processo">Como Funciona</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Nossos Serviços</h3>
+                <ul>
+                    <li><a href="#">Camisetas Personalizadas</a></li>
+                    <li><a href="#">Design Gráfico</a></li>
+                    <li><a href="#">Estampas em DTF</a></li>
+                    <li><a href="#">Sublimação</a></li>
+                    <li><a href="#">Bordados</a></li>
+                    <li><a href="#">Uniformização Empresarial</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 Illi Soluções Criativas. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // WhatsApp Integration Functions
+        const whatsappNumber = "55319992408068";
+        
+        function openWhatsApp(message) {
+            const encodedMessage = encodeURIComponent(message);
+            window.open(`https://wa.me/${whatsappNumber}?text=${encodedMessage}`, '_blank');
+        }
+        
+        function collectContactInfo() {
+            const name = document.getElementById('name').value || 'Não informado';
+            const email = document.getElementById('email').value || 'Não informado';
+            const phone = document.getElementById('phone').value || 'Não informado';
+            const subject = document.getElementById('subject').value || 'Não informado';
+            const message = document.getElementById('message').value || 'Não informado';
+            
+            return {
+                name,
+                email,
+                phone,
+                subject,
+                message
+            };
+        }
+        
+        function collectDesignInfo() {
+            const model = document.querySelector('.model-option.selected')?.getAttribute('data-model') || 'Não selecionado';
+            const color = document.querySelector('.color-option.selected')?.getAttribute('data-color') || 'Não selecionado';
+            const size = document.querySelector('.size-option.selected')?.getAttribute('data-size') || 'Não selecionado';
+            const quantity = document.getElementById('quantity').textContent || '1';
+            const customText = document.getElementById('custom-text').value || 'Nenhum texto adicionado';
+            const hasImage = document.querySelector('.custom-image') !== null;
+            const totalPrice = document.getElementById('total-price').textContent || 'R$ 39,90';
+            
+            return {
+                model,
+                color,
+                size,
+                quantity,
+                customText,
+                hasImage,
+                totalPrice
+            };
+        }
+        
+        function formatWhatsAppMessage(contactInfo, designInfo = null, product = null) {
+            let message = `*NOVA SOLICITAÇÃO - ILLI SOLUÇÕES CRIATIVAS*\n\n`;
+            
+            message += `*INFORMAÇÕES DO CLIENTE:*\n`;
+            message += `Nome: ${contactInfo.name}\n`;
+            message += `E-mail: ${contactInfo.email}\n`;
+            message += `Telefone: ${contactInfo.phone}\n`;
+            message += `Assunto: ${contactInfo.subject}\n`;
+            message += `Mensagem: ${contactInfo.message}\n\n`;
+            
+            if (designInfo) {
+                message += `*DETALHES DO PEDIDO PERSONALIZADO:*\n`;
+                message += `Modelo: ${designInfo.model}\n`;
+                message += `Cor: ${designInfo.color}\n`;
+                message += `Tamanho: ${designInfo.size}\n`;
+                message += `Quantidade: ${designInfo.quantity}\n`;
+                message += `Texto Personalizado: ${designInfo.customText}\n`;
+                message += `Imagem: ${designInfo.hasImage ? 'Sim (cliente irá enviar separadamente)' : 'Não'}\n`;
+                message += `Preço Total: ${designInfo.totalPrice}\n\n`;
+            }
+            
+            if (product) {
+                message += `*PRODUTO SOLICITADO:*\n`;
+                message += `${product}\n\n`;
+            }
+            
+            message += `_Esta mensagem foi enviada automaticamente através do site da Illi Soluções Criativas._`;
+            
+            return message;
+        }
+        
+        // Event Listeners for WhatsApp Integration
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const contactInfo = collectContactInfo();
+            const message = formatWhatsAppMessage(contactInfo);
+            openWhatsApp(message);
+        });
+        
+        document.getElementById('order-now').addEventListener('click', function() {
+            const contactInfo = collectContactInfo();
+            const designInfo = collectDesignInfo();
+            const message = formatWhatsAppMessage(contactInfo, designInfo);
+            openWhatsApp(message);
+        });
+        
+        document.querySelectorAll('.solicitar-orcamento').forEach(button => {
+            button.addEventListener('click', function() {
+                const product = this.getAttribute('data-produto');
+                const contactInfo = collectContactInfo();
+                const message = formatWhatsAppMessage(contactInfo, null, product);
+                openWhatsApp(message);
+            });
+        });
+        
+        document.getElementById('whatsapp-float').addEventListener('click', function() {
+            const contactInfo = collectContactInfo();
+            const message = formatWhatsAppMessage(contactInfo);
+            openWhatsApp(message);
+        });
+        
+        document.getElementById('whatsapp-footer').addEventListener('click', function(e) {
+            e.preventDefault();
+            const contactInfo = collectContactInfo();
+            const message = formatWhatsAppMessage(contactInfo);
+            openWhatsApp(message);
+        });
+        
+        // Instagram Integration
+        document.getElementById('instagram-link').addEventListener('click', function(e) {
+            e.preventDefault();
+            const contactInfo = collectContactInfo();
+            const message = `Olá! Gostaria de mais informações sobre as camisetas personalizadas.\n\nNome: ${contactInfo.name}\nE-mail: ${contactInfo.email}\nTelefone: ${contactInfo.phone}`;
+            const encodedMessage = encodeURIComponent(message);
+            window.open(`https://www.instagram.com/illisolucoes`, '_blank');
+        });
+        
+        // Rest of the existing functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile menu toggle
+            document.querySelector('.mobile-menu').addEventListener('click', function() {
+                document.querySelector('.nav-links').classList.toggle('active');
+            });
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if(targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if(targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                        
+                        // Close mobile menu if open
+                        document.querySelector('.nav-links').classList.remove('active');
+                    }
+                });
+            });
+            
+            // Navbar background on scroll
+            window.addEventListener('scroll', function() {
+                const navbar = document.getElementById('navbar');
+                if (window.scrollY > 50) {
+                    navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+                    navbar.style.padding = '10px 0';
+                    navbar.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.1)';
+                } else {
+                    navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+                    navbar.style.padding = '15px 0';
+                    navbar.style.boxShadow = '0 2px 15px rgba(0, 0, 0, 0.1)';
+                }
+            });
+            
+            // FAQ accordion
+            document.querySelectorAll('.faq-question').forEach(question => {
+                question.addEventListener('click', () => {
+                    const item = question.parentNode;
+                    item.classList.toggle('active');
+                });
+            });
+            
+            // Animation on scroll
+            function animateOnScroll() {
+                const elements = document.querySelectorAll('.service, .product, .testimonial, .step');
+                
+                elements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const elementVisible = 150;
+                    
+                    if (elementTop < window.innerHeight - elementVisible) {
+                        element.style.opacity = '1';
+                        element.style.transform = 'translateY(0)';
+                    }
+                });
+            }
+            
+            // Set initial state for animation
+            document.querySelectorAll('.service, .product, .testimonial, .step').forEach(element => {
+                element.style.opacity = '0';
+                element.style.transform = 'translateY(20px)';
+                element.style.transition = 'opacity 0.5s, transform 0.5s';
+            });
+            
+            window.addEventListener('scroll', animateOnScroll);
+            // Initial check in case elements are already in view
+            animateOnScroll();
+
+            // Designer functionality
+            // Tab switching
+            const tabs = document.querySelectorAll('.tab');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const tabId = tab.getAttribute('data-tab');
+                    
+                    // Remove active class from all tabs and contents
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tabContents.forEach(c => c.classList.remove('active'));
+                    
+                    // Add active class to clicked tab and corresponding content
+                    tab.classList.add('active');
+                    document.getElementById(`${tabId}-tab`).classList.add('active');
+                });
+            });
+            
+            // Color selection
+            const colorOptions = document.querySelectorAll('.color-option');
+            const tshirtBase = document.getElementById('tshirt-base');
+            
+            colorOptions.forEach(option => {
+                option.addEventListener('click', () => {
+                    colorOptions.forEach(o => o.classList.remove('selected'));
+                    option.classList.add('selected');
+                    
+                    const color = option.getAttribute('data-color');
+                    tshirtBase.style.backgroundColor = color;
+                });
+            });
+            
+            // Model selection
+            const modelOptions = document.querySelectorAll('.model-option');
+            
+            modelOptions.forEach(option => {
+                option.addEventListener('click', () => {
+                    modelOptions.forEach(o => o.classList.remove('selected'));
+                    option.classList.add('selected');
+                });
+            });
+            
+            // Size selection
+            const sizeOptions = document.querySelectorAll('.size-option');
+            
+            sizeOptions.forEach(option => {
+                option.addEventListener('click', () => {
+                    sizeOptions.forEach(o => o.classList.remove('selected'));
+                    option.classList.add('selected');
+                });
+            });
+            
+            // Font selection
+            const fontOptions = document.querySelectorAll('.font-option');
+            
+            fontOptions.forEach(option => {
+                option.addEventListener('click', () => {
+                    fontOptions.forEach(o => o.classList.remove('selected'));
+                    option.classList.add('selected');
+                });
+            });
+            
+            // Quantity controls
+            const quantityDisplay = document.getElementById('quantity');
+            const summaryQuantity = document.getElementById('summary-quantity');
+            const totalPrice = document.getElementById('total-price');
+            const decreaseBtn = document.getElementById('decrease-qty');
+            const increaseBtn = document.getElementById('increase-qty');
+            
+            let quantity = 1;
+            const basePrice = 29.90;
+            const customizationPrice = 10.00;
+            
+            function updateQuantity() {
+                quantityDisplay.textContent = quantity;
+                summaryQuantity.textContent = quantity;
+                const total = (basePrice + customizationPrice) * quantity;
+                totalPrice.textContent = `R$ ${total.toFixed(2)}`;
+            }
+            
+            decreaseBtn.addEventListener('click', () => {
+                if (quantity > 1) {
+                    quantity--;
+                    updateQuantity();
+                }
+            });
+            
+            increaseBtn.addEventListener('click', () => {
+                quantity++;
+                updateQuantity();
+            });
+            
+            // Add text to design
+            const addTextBtn = document.getElementById('add-text');
+            const customTextInput = document.getElementById('custom-text');
+            const textColorInput = document.getElementById('text-color');
+            const designCanvas = document.getElementById('design-canvas');
+            
+            addTextBtn.addEventListener('click', () => {
+                const text = customTextInput.value.trim();
+                if (text) {
+                    // Clear previous text
+                    const existingText = designCanvas.querySelector('.custom-text');
+                    if (existingText) {
+                        existingText.remove();
+                    }
+                    
+                    // Create new text element
+                    const textElement = document.createElement('div');
+                    textElement.className = 'custom-text';
+                    textElement.textContent = text;
+                    textElement.style.color = textColorInput.value;
+                    
+                    // Get selected font
+                    const selectedFont = document.querySelector('.font-option.selected').getAttribute('data-font');
+                    textElement.style.fontFamily = selectedFont;
+                    
+                    designCanvas.appendChild(textElement);
+                } else {
+                    alert('Por favor, digite um texto para adicionar à camiseta.');
+                }
+            });
+            
+            // Image upload
+            const uploadTrigger = document.getElementById('upload-trigger');
+            const imageUpload = document.getElementById('image-upload');
+            
+            uploadTrigger.addEventListener('click', () => {
+                imageUpload.click();
+            });
+            
+            imageUpload.addEventListener('change', function(e) {
+                if (this.files && this.files[0]) {
+                    const reader = new FileReader();
+                    
+                    reader.onload = function(e) {
+                        // Clear previous image
+                        const existingImage = designCanvas.querySelector('.custom-image');
+                        if (existingImage) {
+                            existingImage.remove();
+                        }
+                        
+                        // Clear text if any
+                        const existingText = designCanvas.querySelector('.custom-text');
+                        if (existingText) {
+                            existingText.remove();
+                        }
+                        
+                        // Create new image element
+                        const imgElement = document.createElement('img');
+                        imgElement.className = 'custom-image';
+                        imgElement.src = e.target.result;
+                        
+                        designCanvas.appendChild(imgElement);
+                    };
+                    
+                    reader.readAsDataURL(this.files[0]);
+                }
+            });
+            
+            // Reset design
+            const resetBtn = document.getElementById('reset-design');
+            
+            resetBtn.addEventListener('click', () => {
+                // Reset to default values
+                tshirtBase.style.backgroundColor = '#ffffff';
+                
+                // Reset color selection
+                colorOptions.forEach(o => o.classList.remove('selected'));
+                document.querySelector('.color-option[data-color="#ffffff"]').classList.add('selected');
+                
+                // Clear design canvas
+                designCanvas.innerHTML = '';
+                
+                // Reset text input
+                customTextInput.value = '';
+            });
+            
+            // Save design button
+            const saveBtn = document.getElementById('save-design');
+            
+            saveBtn.addEventListener('click', () => {
+                alert('Design salvo com sucesso! Você pode retornar mais tarde para finalizar seu pedido.');
+            });
+            
+            // CTA Button - Open designer with Design tab active
+            const ctaButton = document.getElementById('cta-designer');
+            
+            ctaButton.addEventListener('click', function(e) {
+                // The default behavior (smooth scroll) is handled by the earlier code
+                // We'll add a small delay to ensure the scroll is complete before activating the tab
+                setTimeout(() => {
+                    // Activate the Design tab
+                    const designTab = document.querySelector('.tab[data-tab="design"]');
+                    if (designTab) {
+                        designTab.click();
+                    }
+                }, 800); // Adjust timing based on scroll duration
+            });
+        });
+    </script>
+</body>
+</html>
